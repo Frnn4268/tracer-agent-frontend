@@ -1,0 +1,11 @@
+services:
+  packet-tracer-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://127.0.0.1:8000/api/chat/}
+    container_name: packet-tracer-frontend
+    ports:
+      - "4173:80"
+    restart: unless-stopped

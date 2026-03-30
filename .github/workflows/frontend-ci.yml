@@ -1,0 +1,43 @@
+name: frontend-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Run frontend lint
+        run: npm run lint
+      - name: Run frontend tests
+        run: npm test
+      - name: Build frontend
+        run: npm run build
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    needs: lint-test-build
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build frontend image
+        run: docker build -t packet-tracer-frontend:test .
+      - name: Run frontend smoke test
+        run: |
+          docker run -d --rm --name packet-tracer-frontend-smoke -p 4173:80 packet-tracer-frontend:test
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -fsS http://127.0.0.1:4173/health; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:4173/health
+          curl -fsS http://127.0.0.1:4173/ | grep -i "Packet Tracer"
+          docker stop packet-tracer-frontend-smoke

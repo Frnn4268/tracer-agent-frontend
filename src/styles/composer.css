@@ -1,0 +1,201 @@
+.error-banner {
+  display: none;
+  margin: 0 22px 14px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  background: rgba(254, 242, 242, 0.95);
+  color: #991b1b;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.error-banner.visible {
+  display: block;
+}
+
+.composer {
+  padding: 14px 18px 18px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.research-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.research-label {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.research-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  gap: 4px;
+}
+
+.research-toggle button {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.research-toggle button.active {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 118, 110, 0.92));
+  color: #f8fafc;
+}
+
+.research-toggle button:hover:not(.active) {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.pending-attachment {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.pending-attachment button {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+  cursor: pointer;
+}
+
+.composer-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.composer-shell.active {
+  border-color: rgba(20, 184, 166, 0.65);
+  background: rgba(240, 253, 250, 0.96);
+  transform: translateY(-1px);
+  box-shadow: 0 18px 38px rgba(15, 118, 110, 0.14);
+}
+
+.composer-input-stack {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+}
+
+.composer-inline-hint {
+  padding: 0 12px 8px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.composer-actions {
+  display: grid;
+  align-content: end;
+  gap: 10px;
+}
+
+.attach-trigger-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.18rem;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.attach-trigger-icon:hover {
+  transform: translateY(-1px);
+  border-color: rgba(20, 184, 166, 0.4);
+  background: rgba(240, 253, 250, 0.96);
+}
+
+.attach-trigger-icon input {
+  display: none;
+}
+
+textarea {
+  min-height: 54px;
+  max-height: 176px;
+  padding: 10px 12px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+textarea::placeholder {
+  color: #6b7b8f;
+}
+
+.send-button {
+  align-self: end;
+  min-width: 138px;
+  height: 52px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f172a, #0f766e 120%);
+  color: #f8fafc;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  box-shadow: 0 16px 40px rgba(15, 118, 110, 0.24);
+}
+
+.send-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.send-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.composer-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 6px 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.composer-meta span:last-child {
+  text-align: right;
+}

@@ -1,0 +1,73 @@
+@media (max-width: 1180px) {
+  body {
+    overflow: auto;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: calc(100vh - 18px);
+  }
+
+  .sidebar-scroll {
+    max-height: 42vh;
+  }
+
+  .empty-state ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    width: calc(100vw - 12px);
+    margin: 6px auto;
+    gap: 10px;
+  }
+
+  .sidebar,
+  .chat-panel {
+    border-radius: 20px;
+  }
+
+  .sidebar-scroll,
+  .topbar,
+  .messages,
+  .composer {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .empty-state ul {
+    grid-template-columns: 1fr;
+  }
+
+  .message-row,
+  .message-row.assistant .bubble,
+  .message-row.user .bubble {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .composer-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .composer-actions {
+    grid-template-columns: auto 1fr;
+    align-items: end;
+  }
+
+  .send-button {
+    width: 100%;
+  }
+
+  .composer-meta {
+    flex-direction: column;
+  }
+}
